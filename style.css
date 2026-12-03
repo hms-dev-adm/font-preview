@@ -336,6 +336,10 @@ body {
         padding-block: 24px;
     }
 
+    #korean-fonts, #english-fonts {
+        gap: 8px;
+    }
+
     .font-item {
         flex-direction: column;
         align-items: stretch;
