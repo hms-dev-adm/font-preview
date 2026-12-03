@@ -66,27 +66,26 @@
       { name: 'Cafe24 고운밤', family: 'gb-engraving-t1, sans-serif', label: 'TYPE 1' },
       { name: 'Cafe24 SyongSyong', family: 'gb-engraving-t2, sans-serif', label: 'TYPE 2' },
       { name: '상상Shin (신과장)', family: 'gb-engraving-t3, sans-serif', label: 'TYPE 3' },
-      { name: '서울남산체', family: 'gb-engraving-t4, sans-serif', label: 'TYPE 4' }
+      { name: '서울남산체', family: 'gb-engraving-t4, sans-serif', label: 'TYPE 4' },
+      { name: 'KCC 안창호체', family: 'gb-engraving-t8, serif', label: 'TYPE 5' }
     ];
 
     const englishFonts = [
       { name: 'Jane Austen', family: 'gb-engraving-t5, serif', label: 'TYPE 5' },
       { name: 'Mongolian Baiti', family: 'gb-engraving-t6, sans-serif', label: 'TYPE 6' },
       { name: 'Happy Time', family: 'gb-engraving-t7, sans-serif', label: 'TYPE 7' },
-      { name: 'The Constellation of Heracles', family: 'gb-engraving-t8, serif', label: 'TYPE 8' },
-
+      { name: 'KCC 안창호체', family: 'gb-engraving-t8, serif', label: 'TYPE 8' }
     ];
 
     let currentSize = 30;
 
     function createFontItem(font) {
-      const defaultText = document.getElementById('preview-text').value || 'Enter text what you want';
       return `
                 <div class="font-item">
                     <div class="font-label">${font.label}</div>
                     <div class="font-preview" 
                          style="font-family: ${font.family}; font-size: ${currentSize}px;"
-                         data-font="${font.family}">${defaultText}</div>
+                         data-font="${font.family}"></div>
                 </div>
             `;
     }
@@ -100,10 +99,15 @@
     }
 
     function updateAllPreviews() {
-      const text = document.getElementById('preview-text').value || '미리보기 텍스트를 입력하세요';
-      const previews = document.querySelectorAll('.font-preview');
-      previews.forEach(preview => {
-        preview.textContent = text;
+      const text = document.getElementById('preview-text').value;
+      const koreanText = text.replace(/[^\p{Script=Hangul}\p{Script=Common}\p{Script=Inherited}]/gu, '').trim();
+      const englishText = text.replace(/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/gu, '').trim();
+
+      document.querySelectorAll('#korean-fonts .font-preview').forEach(preview => {
+        preview.textContent = koreanText || '한글 각인 미리보기';
+      });
+      document.querySelectorAll('#english-fonts .font-preview').forEach(preview => {
+        preview.textContent = englishText || 'Engraving Preview';
       });
     }
 
@@ -138,6 +142,7 @@
 
     // 초기 렌더링
     renderFonts();
+    updateAllPreviews();
 
     // 스크롤 애니메이션
     const observerOptions = {
